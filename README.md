@@ -1,4 +1,4 @@
-# 👋 Hi, I'm Ko SangHyeob
+# 👋 Hi, I'm SangHyeob Ko
 
 ## 🛠️ Tech Stacks
 
