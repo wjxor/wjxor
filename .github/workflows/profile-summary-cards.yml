@@ -25,7 +25,7 @@ jobs:
     runs-on: ubuntu-latest
     name: generate-github-profile-summary-cards
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - uses: vn7n24fzkq/github-profile-summary-cards@release
         env:
           # 공개 데이터만 읽으므로 저장소 기본 토큰으로 충분 (별도 PAT 불필요, 만료 없음)
