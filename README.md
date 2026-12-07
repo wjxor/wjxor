@@ -17,4 +17,4 @@
 
 ## 🏅 Stats
 
-<img src="https://github-profile-summary-cards.vercel.app/api/cards/stats?username=wjxor&theme=default" height="180"> <img src="https://github-profile-summary-cards.vercel.app/api/cards/repos-per-language?username=wjxor&theme=default" height="180">
+<img src="./profile-summary-card-output/default/3-stats.svg" height="180"> <img src="./profile-summary-card-output/default/1-repos-per-language.svg" height="180">

@@ -1,0 +1,37 @@
+name: GitHub-Profile-Summary-Cards
+
+on:
+  schedule:
+    # 매일 한국 시간 00:00(UTC 15:00)에 카드 갱신
+    - cron: "0 15 * * *"
+  # Actions 탭에서 수동 실행
+  workflow_dispatch:
+  # 이 워크플로 파일이 바뀌면 해당 브랜치에서 바로 카드를 다시 생성
+  push:
+    paths:
+      - ".github/workflows/profile-summary-cards.yml"
+
+# 생성한 카드 파일을 커밋·푸시하기 위한 권한
+permissions:
+  contents: write
+
+# 실행이 겹쳐 푸시가 충돌하지 않도록 한 번에 하나만 실행
+concurrency:
+  group: profile-summary-cards-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    name: generate-github-profile-summary-cards
+    steps:
+      - uses: actions/checkout@v7
+      - uses: vn7n24fzkq/github-profile-summary-cards@release
+        env:
+          # 공개 데이터만 읽으므로 저장소 기본 토큰으로 충분 (별도 PAT 불필요, 만료 없음)
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        with:
+          USERNAME: ${{ github.repository_owner }}
+          # README에서 쓰는 테마 하나만 생성
+          THEME: default
+          TIME_ZONE: Asia/Seoul
